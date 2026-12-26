@@ -13,6 +13,14 @@ if (-not (Test-Path -LiteralPath $exe)) { throw 'The generated executable was no
 $installDir = Join-Path $env:LOCALAPPDATA 'Clypeus Vigilans'
 New-Item -ItemType Directory -Path $installDir -Force | Out-Null
 $installedExe = Join-Path $installDir 'ClypeusVigilans.exe'
+
+# Stop an existing copy so upgrades can replace the executable cleanly.
+$running = Get-Process -Name 'ClypeusVigilans' -ErrorAction SilentlyContinue |
+    Where-Object { $_.Path -eq $installedExe }
+if ($running) {
+    $running | Stop-Process -Force
+    Start-Sleep -Milliseconds 500
+}
 Copy-Item -LiteralPath $exe -Destination $installedExe -Force
 
 $desktop = [Environment]::GetFolderPath('Desktop')

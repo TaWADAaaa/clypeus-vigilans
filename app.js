@@ -206,6 +206,7 @@
     try {
       const result = await api('/api/quarantine'); const empty = document.querySelector('#quarantine .empty-state');
       const count = document.querySelector('#quarantineCount'); if (count) count.textContent = result.items.length;
+      const quickCount = document.querySelector('#quarantineQuickCount'); if (quickCount) quickCount.textContent = result.items.length;
       if (!empty) return;
       if (!result.items.length) {
         empty.innerHTML = '<div class="empty-icon">✓</div><h2 id="quarantineTitle">Quarantine is empty</h2><p id="quarantineCopy">Findings appear here after an explicit isolation action.</p><button class="outline-button" data-view-link="scan">Run a scan</button>';
