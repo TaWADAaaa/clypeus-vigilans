@@ -10,7 +10,7 @@ Python 3.10 or newer is required. The source dashboard uses only the standard
 library. `psutil` is optional and provides richer process data.
 
 ```powershell
-cd sentinel-shield
+cd clypeus-vigilans
 python run.py
 ```
 
