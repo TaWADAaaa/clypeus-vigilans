@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Clypeus Vigilans</title>
+  <desc id="desc">Escudo rojo con nodos de vigilancia en naranja y amarillo</desc>
+  <path fill="#df3c2a" d="M32 4 55 13v18c0 14-9.5 24.5-23 29C16.5 55.5 7 45 7 31V13z"/>
+  <path fill="#fff7ef" d="m32 12 15 6v13c0 9.4-5.7 16.6-15 21-9.3-4.4-15-11.6-15-21V18z"/>
+  <path fill="none" stroke="#ef8d24" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M23 34h6l5-7h7M23 34l5 7h7"/>
+  <circle cx="23" cy="34" r="3.5" fill="#df3c2a"/>
+  <circle cx="41" cy="27" r="3.5" fill="#f5c94d"/>
+  <circle cx="35" cy="41" r="3.5" fill="#ef8d24"/>
+</svg>

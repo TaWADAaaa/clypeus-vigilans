@@ -1,0 +1,24 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build executable
+        shell: pwsh
+        run: .\build.ps1
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClypeusVigilans-windows
+          path: dist/ClypeusVigilans.exe

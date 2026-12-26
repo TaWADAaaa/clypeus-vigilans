@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6402b">
+  <meta name="description" content="Clypeus Vigilans observes processes, connections and files with a low-power local sensor.">
+  <link rel="icon" href="assets/clypeus-vigilans-mark.svg" type="image/svg+xml">
+  <title>Clypeus Vigilans · Security center</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark"><img src="assets/clypeus-vigilans-mark.svg" alt="" width="36" height="36"></div>
+        <div>
+          <strong>Clypeus</strong>
+          <span>Vigilans</span>
+        </div>
+      </div>
+
+      <div class="status-pill" id="statusPill"><i></i><span>Checking protection</span></div>
+
+      <nav class="main-nav">
+        <p class="nav-label">Most used</p>
+        <button class="nav-item is-active" data-view="overview"><span aria-hidden="true">⌂</span> Overview</button>
+        <button class="nav-item" data-view="scan"><span aria-hidden="true">⌕</span> Scan</button>
+        <button class="nav-item" data-view="activity"><span aria-hidden="true">◉</span> Activity</button>
+        <button class="nav-item" data-view="apps"><span aria-hidden="true">▣</span> Applications</button>
+
+        <p class="nav-label nav-label-spaced">More options</p>
+        <button class="nav-item" data-view="web"><span aria-hidden="true">◎</span> Web</button>
+        <button class="nav-item" data-view="quarantine"><span aria-hidden="true">⊘</span> Quarantine <b class="muted-count" id="quarantineCount">0</b></button>
+        <button class="nav-item" data-view="settings"><span aria-hidden="true">⚙</span> Settings</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-budget">
+          <div class="budget-heading"><span>System budget</span><strong>670 MB</strong></div>
+          <div class="meter"><span style="width: 38%"></span></div>
+          <small id="budgetUsage">Measuring use · 1 core</small>
+        </div>
+        <button class="help-link"><span>?</span> Help center</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Security center</span><span>/</span><strong id="pageTitle">Overview</strong></div>
+        <div class="top-actions">
+          <button class="icon-button" title="Notifications" aria-label="Notifications"><span class="notification-dot"></span>♢</button>
+          <div class="profile"><div class="avatar">T</div><div><strong>Local device</strong><small>Low-power mode</small></div><span class="chevron">⌄</span></div>
+        </div>
+      </header>
+
+      <section class="page-view is-visible" id="overview" data-title="Overview">
+        <div class="hero-row">
+          <div>
+            <div class="eyebrow"><span class="pulse-dot"></span> Live status</div>
+            <h1>Your device is protected</h1>
+            <p class="subtitle">The sensor observes processes and connections with a low footprint.</p>
+          </div>
+          <button class="primary-button" id="quickScan"><span>⌕</span> Quick scan</button>
+        </div>
+
+        <div class="overview-grid">
+          <article class="protection-card card">
+            <div class="card-top"><div><p class="card-kicker">Overall protection</p><h2 id="protectionHeadline">Checking status</h2></div><div class="shield-icon" id="protectionIcon" aria-hidden="true">…</div></div>
+            <p class="card-copy" id="protectionCopy">Reading the local sensor…</p>
+            <div class="protection-list">
+              <div><span class="check">✓</span><span>App shield</span><strong id="appProtectionState">Loading</strong></div>
+              <div><span class="check">✓</span><span>Web protection</span><strong id="webProtectionState">Loading</strong></div>
+              <div><span class="check">✓</span><span>Background scans</span><strong id="miniScanState">Loading</strong></div>
+            </div>
+            <button class="text-button" data-view-link="settings">Manage protection <span>→</span></button>
+          </article>
+
+          <article class="score-card card">
+            <div class="card-top"><div><p class="card-kicker">Security score</p><h2><span id="securityScore">—</span><span>/100</span></h2></div><div class="score-ring"><svg viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="17"></circle><circle class="ring-value" cx="22" cy="22" r="17"></circle></svg><b id="securityScoreRing">—</b></div></div>
+            <p class="card-copy" id="systemReadoutCopy">The score uses the current protection state.</p>
+            <div class="score-bars"><div><span>Signature engine</span><strong id="signatureStatus">Checking</strong></div><div class="bar"><i style="width:100%"></i></div><div><span>Relationship map</span><strong id="relationshipStatus">Checking</strong></div><div class="bar"><i style="width:88%"></i></div></div>
+          </article>
+        </div>
+
+        <div class="section-heading"><div><h2>Activity overview</h2><p>The lightweight sensor keeps relevant events and prunes them after four days.</p></div><button class="outline-button" data-view-link="activity">View full log <span>→</span></button></div>
+        <div class="activity-grid">
+          <article class="card connection-card"><div class="card-heading"><div><p class="card-kicker">Relationship map</p><h3>Recent connections</h3></div><span class="live-tag"><i></i> Live</span></div><div class="relation-map" aria-label="Visual map of application relationships"><svg id="relationSvg" viewBox="0 0 580 190" role="img" aria-label="Real process relationships"><text x="290" y="95" text-anchor="middle" fill="#9b918b" font-size="11">Loading relationships…</text></svg><div class="map-labels"><span><i class="legend root-legend"></i>This device</span><span><i class="legend safe-legend"></i>Safe process</span><span><i class="legend warning-legend"></i>Review</span></div></div><div class="connection-footer"><span><b>—</b> observed processes</span><span><b>—</b> connections</span><span class="warning-text"><b>—</b> findings</span></div></article>
+
+          <article class="card resource-card"><div class="card-heading"><div><p class="card-kicker">Task monitor</p><h3>Sensor resources</h3></div><button class="more-button" aria-label="More actions">•••</button></div><div class="resource-main"><div class="resource-score"><strong id="resourcePercent">—</strong><span>of RAM limit</span></div><div class="resource-chart"><div class="chart-empty">Samples appear while the dashboard remains open.</div></div></div><div class="resource-rows"><div><span class="resource-label"><i class="dot red"></i>Real-time shield</span><strong id="realtimeMemory">—</strong></div><div><span class="resource-label"><i class="dot orange"></i>Relationship map</span><strong id="relationshipMemory">—</strong></div><div><span class="resource-label"><i class="dot yellow"></i>Background scans</span><strong id="scanMemory">—</strong></div></div><button class="text-button" data-view-link="activity">Open monitor <span>→</span></button></article>
+        </div>
+
+        <div class="section-heading compact"><div><h2>Quick actions</h2></div></div>
+        <div class="quick-actions"><button class="quick-action" data-view-link="web"><span class="qa-icon orange">◎</span><span><strong>Review allowed sites</strong><small>Manage web exceptions</small></span><b>→</b></button><button class="quick-action" data-view-link="settings"><span class="qa-icon red">◷</span><span><strong>Pause protection</strong><small>Choose a temporary duration</small></span><b>→</b></button><button class="quick-action" data-view-link="quarantine"><span class="qa-icon yellow">⊘</span><span><strong>View quarantine</strong><small>0 isolated items</small></span><b>→</b></button></div>
+      </section>
+
+      <section class="page-view" id="scan" data-title="Scan">
+        <div class="page-intro"><div><div class="eyebrow"><span class="pulse-dot"></span> On-demand analysis</div><h1>Scan the device</h1><p class="subtitle">Choose a review. The engine inspects the selected path and keeps findings for your decision.</p></div></div>
+        <div class="scan-layout"><article class="card scan-options"><h2>Scan type</h2><label class="scan-path-label">Path to scan<input id="scanPath" type="text" value="." placeholder="C:\\Users\\your-user\\Documents"></label><label class="scan-option selected"><input type="radio" name="scanType" value="quick" checked><span class="radio-mark"></span><span><strong>Quick scan</strong><small>Active processes and startup locations</small></span><b>Variable</b></label><label class="scan-option"><input type="radio" name="scanType" value="smart"><span class="radio-mark"></span><span><strong>Smart scan</strong><small>Recent files and unusual connections</small></span><b>Variable</b></label><label class="scan-option"><input type="radio" name="scanType" value="full"><span class="radio-mark"></span><span><strong>Full scan</strong><small>All selected locations</small></span><b>Variable</b></label><button class="primary-button full-width" id="startScan">Start scan</button></article><article class="card scan-progress-card"><div class="card-heading"><div><p class="card-kicker">Status</p><h3 id="scanStatus">Ready to start</h3></div><span class="scan-state" id="scanState">Waiting</span></div><div class="progress-circle"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" class="progress-bg"></circle><circle cx="70" cy="70" r="58" class="progress-value" id="progressCircle"></circle></svg><strong id="progressText">0%</strong></div><div class="scan-stats"><div><span>Files checked</span><strong id="filesScanned">0</strong></div><div><span>Estimated time</span><strong id="scanEta">—</strong></div></div><p class="scan-note">This scan uses explainable local heuristics and ClamAV when installed. Findings are never deleted automatically.</p></article></div>
+      </section>
+
+      <section class="page-view" id="activity" data-title="Activity"><div class="page-intro"><div><div class="eyebrow"><span class="pulse-dot"></span> Local log</div><h1>Activity and resources</h1><p class="subtitle">Recent events and sensor resource use.</p></div><button class="outline-button" id="clearLog">Clear log</button></div><div class="activity-page-grid"><article class="card log-card"><div class="card-heading"><div><p class="card-kicker">Latest events</p><h3>Observation log</h3></div><span class="retention">4-day retention</span></div><div class="event-list" id="eventList"><div class="empty-inline">Loading local events…</div></div></article><article class="card task-card"><div class="card-heading"><div><p class="card-kicker">Task monitor</p><h3>Observed processes</h3></div><span class="live-tag"><i></i> Live</span></div><div class="task-table"><div class="empty-inline">Loading observed processes…</div></div></article></div></section>
+
+      <section class="page-view" id="apps" data-title="Applications"><div class="page-intro"><div><div class="eyebrow"><span class="pulse-dot"></span> App shield</div><h1>Observed applications</h1><p class="subtitle">This list reflects processes the sensor can observe on this device.</p></div><button class="outline-button" id="refreshApps">Refresh list</button></div><div class="card app-list-card"><div class="app-list-head"><span>Application</span><span>Last activity</span><span>Relationships</span><span>Action</span></div><div id="appListRows"><div class="empty-inline">Loading observed processes…</div></div></div></section>
+
+      <section class="page-view" id="web" data-title="Web"><div class="page-intro"><div><div class="eyebrow"><span class="pulse-dot"></span> Web protection</div><h1>Allowed sites</h1><p class="subtitle">The list is stored locally for a future browser adapter and logged.</p></div></div><div class="web-layout"><article class="card allowed-card"><div class="card-heading"><div><p class="card-kicker">Exception list</p><h3>Allowed domains</h3></div><span id="siteCount">Loading</span></div><div class="site-list" id="siteList"><div class="empty-inline">Loading allowed domains…</div></div><form class="add-site" id="addSiteForm"><input id="siteInput" type="text" placeholder="example.com" aria-label="Domain to allow"><button class="primary-button" type="submit">Add</button></form></article><article class="card web-settings"><div class="card-heading"><div><p class="card-kicker">Web control</p><h3>Browsing protection</h3></div><span class="toggle on" data-feature="web_guard" role="switch" aria-checked="true" tabindex="0"></span></div><div class="setting-row"><span><strong>Block suspicious downloads</strong><small>Check the source before saving</small></span><span class="toggle on" role="switch" aria-checked="true" tabindex="0"></span></div><div class="setting-row"><span><strong>Warn about new sites</strong><small>Ask before connecting</small></span><span class="toggle on" role="switch" aria-checked="true" tabindex="0"></span></div><div class="setting-row"><span><strong>Quiet mode</strong><small>Hides notices during a session</small></span><span class="toggle" role="switch" aria-checked="false" tabindex="0"></span></div></article></div></section>
+
+      <section class="page-view" id="quarantine" data-title="Quarantine"><div class="page-intro"><div><div class="eyebrow"><span class="pulse-dot"></span> Isolation</div><h1>Quarantine</h1><p class="subtitle">Suspicious items stay isolated until you decide what to do.</p></div></div><article class="card empty-state"><div class="empty-icon">✓</div><h2 id="quarantineTitle">Quarantine is empty</h2><p id="quarantineCopy">Findings appear here after an explicit isolation action.</p><button class="outline-button" data-view-link="scan">Run a scan</button></article></section>
+
+      <section class="page-view" id="settings" data-title="Settings"><div class="page-intro"><div><div class="eyebrow"><span class="pulse-dot"></span> Preferences</div><h1>Protection settings</h1><p class="subtitle">Configure monitoring within the resource budget.</p></div><span class="resource-badge">670 MB RAM limit</span></div><div class="settings-grid"><article class="card settings-card"><div class="card-heading"><div><p class="card-kicker">Protections</p><h3>Active shields</h3></div></div><div class="setting-row"><span><strong>App shield</strong><small>Analyzes each new process</small></span><span class="toggle on" role="switch" aria-checked="true" tabindex="0"></span></div><div class="setting-row"><span><strong>Relationship map</strong><small>Links processes and destinations</small></span><span class="toggle on" role="switch" aria-checked="true" tabindex="0"></span></div><div class="setting-row"><span><strong>Periodic mini-scans</strong><small>Checks small areas in the background</small></span><span class="toggle on" role="switch" aria-checked="true" tabindex="0"></span></div></article><article class="card settings-card"><div class="card-heading"><div><p class="card-kicker">Temporary pause</p><h3>Pause a shield</h3></div></div><p class="settings-copy">The pause ends automatically. Choose a feature and a short duration to keep protection on.</p><label class="shield-select-label" for="shieldSelect">Feature</label><select class="shield-select" id="shieldSelect"><option>App shield</option><option>Relationship map</option><option>Periodic mini-scans</option><option>Browsing protection</option></select><div class="pause-buttons"><button class="pause-button" data-duration="15 minutes">15 min</button><button class="pause-button" data-duration="1 hour">1 hour</button><button class="pause-button" data-duration="4 hours">4 hours</button></div><div class="pause-status" id="pauseStatus">All shields are active</div></article></div></section>
+
+      <footer class="app-footer"><span><i class="footer-dot"></i> Local heuristic engine</span><span>Local log · rotates every 4 days</span><span>Windows · Linux</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
